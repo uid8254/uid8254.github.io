@@ -1,17 +1,32 @@
-# Outpost: Zero Day pages
+# Renat Musaev — GitHub Pages
 
-Minimal information pages for **Outpost: Zero Day** by indie developer **Renat Musaev**.
+Developer website for store listings, legal pages, and a shared `app-ads.txt`.
 
-## Live URLs (for App Store / Play)
+**Live:** https://uid8254.github.io
 
-| | |
+## Structure
+
+| Path | Purpose |
 |---|---|
-| Privacy | https://uid8254.github.io/outpost/policy/ |
-| Terms | https://uid8254.github.io/outpost/terms/ |
-| Contacts | https://uid8254.github.io/outpost/contacts/ |
-| Support | https://uid8254.github.io/outpost/support/ |
+| `/` | Studio hub (developer website for all apps) |
+| `/app-ads.txt` | Shared AdMob authorization file |
+| `/outpost/` | Outpost: Zero Day |
+| `/astra/` | Astra: Space Wave Shooter |
+| `/birdkingdom/` | Bird Kingdom: Color Sort |
 
-Package id: `studio.veex.outpost`
+## Store URLs
+
+Use the **same** Developer / Website URL for every app:
+
+`https://uid8254.github.io`
+
+Per-game privacy / terms / support:
+
+| Game | Privacy | Terms | Support |
+|---|---|---|---|
+| Outpost | [/outpost/policy/](https://uid8254.github.io/outpost/policy/) | [/outpost/terms/](https://uid8254.github.io/outpost/terms/) | [/outpost/support/](https://uid8254.github.io/outpost/support/) |
+| Astra | [/astra/policy/](https://uid8254.github.io/astra/policy/) | [/astra/terms/](https://uid8254.github.io/astra/terms/) | [/astra/support/](https://uid8254.github.io/astra/support/) |
+| Bird Kingdom | [/birdkingdom/policy/](https://uid8254.github.io/birdkingdom/policy/) | [/birdkingdom/terms/](https://uid8254.github.io/birdkingdom/terms/) | [/birdkingdom/support/](https://uid8254.github.io/birdkingdom/support/) |
 
 Support email: `support@veex.studio`
 
@@ -25,7 +40,3 @@ Hosted on GitHub Pages from `uid8254/uid8254.github.io`.
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
-
-## Contact
-
-Email: [support@veex.studio](mailto:support@veex.studio)
