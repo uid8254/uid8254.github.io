@@ -1,32 +1,375 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Block Nest</title>
-  <meta name="description" content="Information pages for Block Nest by indie developer Renat Musaev.">
-  <link rel="stylesheet" href="../styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Block Nest: 8×8 Puzzle — Relaxing Block Puzzle Game for Android | Veex Studio</title>
+  <meta
+    name="description"
+    content="Play Block Nest: 8×8 Puzzle FREE on Android. Fit the blocks, clear lines, trigger massive combo streaks, unlock cozy seasonal themes like Winter Edition, and beat your high score!"
+  />
+  <meta name="keywords" content="Block Nest, BlockNest, 8x8 block puzzle, block puzzle game, free Android puzzle game, relaxing puzzle game, Veex Studio" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d1714" />
+
+  <link rel="canonical" href="https://uid8254.github.io/blocknest/" />
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Veex Studio" />
+  <meta property="og:title" content="Block Nest: 8×8 Puzzle — Free Android Block Puzzle Game" />
+  <meta property="og:description" content="Fit the blocks, clear the lines, hit combo streaks, and unlock cozy seasonal themes. Download Block Nest free on Google Play!" />
+  <meta property="og:image" content="https://uid8254.github.io/blocknest/assets/winter-home.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Block Nest: 8×8 Puzzle | Veex Studio" />
+  <meta name="twitter:description" content="Cozy 8×8 block puzzle with combos, power moves & seasonal themes. Free on Google Play." />
+  <meta name="twitter:image" content="https://uid8254.github.io/blocknest/assets/winter-home.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="./assets/veex-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Structured Data for Google Rich Results -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": "Block Nest: 8×8 Puzzle",
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Puzzle",
+      "description": "A cozy, satisfying 8×8 block puzzle game with combo streaks, Undo/Reroll/3×3 power moves, and unlockable seasonal themes including the Winter Holiday edition.",
+      "installUrl": "https://play.google.com/store/apps/details?id=studio.veex.blocknest",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=studio.veex.blocknest",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Veex Studio"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Block Nest free to play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Block Nest: 8×8 Puzzle is free to download and play on Google Play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do combos and power moves work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clear full rows or columns consecutively to trigger COMBO x2, x3, and higher score multipliers. When the board gets tight, use Undo, Reroll, or the 3×3 power move to keep your run alive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What visual themes are available in Block Nest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Block Nest includes the classic cozy Emerald theme and seasonal unlockable themes including the snowy Winter Holiday edition."
+          }
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
-<main>
-  <a class="brand" href="./">Block Nest</a>
-  <h1>Block Nest</h1>
-  <p class="updated">Renat Musaev · studio.veex.blocknest</p>
-  <ul>
-    <li><a href="policy/">Privacy Policy</a></li>
-    <li><a href="terms/">Terms of Use</a></li>
-    <li><a href="contacts/">Contacts</a></li>
-    <li><a href="support/">Support</a></li>
-  </ul>
-  <p>Email: <a href="mailto:support@veex.studio">support@veex.studio</a></p>
-  <footer>© 2026 Renat Musaev
-    <nav>
-      <a href="policy/">Privacy</a>
-      <a href="terms/">Terms</a>
-      <a href="contacts/">Contacts</a>
-      <a href="support/">Support</a>
-    </nav>
+  <div class="bg-orb bg-orb--emerald" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--gold" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Veex Studio home">
+        <img src="./assets/veex-logo.jpg" alt="Veex Studio logo" class="brand-logo" width="36" height="36" />
+        <span class="brand-text">Veex Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#faq">FAQ</a>
+        <a
+          href="https://play.google.com/store/apps/details?id=studio.veex.blocknest"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-primary"
+        >Get on Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            NEW WINTER THEME OUT NOW
+          </div>
+          <h1>Fit the blocks.<br />Clear the lines.<br /><span class="gradient-text">Beat your best.</span></h1>
+          <p class="hero-subtitle">
+            <strong>Block Nest: 8×8 Puzzle</strong> is a cozy, satisfying block puzzle game crafted by
+            <strong>Veex Studio</strong>. Build combo streaks, use smart power moves, and unlock
+            seasonal themes—no rush, pure flow.
+          </p>
+
+          <div class="cta-row">
+            <a
+              href="https://play.google.com/store/apps/details?id=studio.veex.blocknest"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-lg btn-primary"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+              </svg>
+              <span>Download Free on Google Play</span>
+            </a>
+            <a href="https://youtube.com/shorts/OIJuy1gMV9M" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-ghost">
+              Watch Gameplay
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Game highlights">
+            <div class="stat">
+              <span class="stat-value">8×8</span>
+              <span class="stat-label">Classic Grid</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">x3+</span>
+              <span class="stat-label">Combo Streaks</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">Free</span>
+              <span class="stat-label">On Android</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="phone phone-back">
+              <img src="./assets/classic-gameplay.jpg" alt="Block Nest Classic Emerald gameplay showing a COMBO x3 streak" loading="eager" />
+            </div>
+            <div class="phone phone-front">
+              <img src="./assets/winter-home.jpg" alt="Block Nest Winter Holiday edition home screen with snowy pines" loading="eager" />
+            </div>
+            <div class="float-badge float-badge--top">❄️ Winter Theme</div>
+            <div class="float-badge float-badge--bottom">🔥 Beat 2,609!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Why players love it</span>
+          <h2>Simple to learn. Hard to put down.</h2>
+          <p>Designed for quick coffee breaks or deep high-score runs—with crisp feedback on every move.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">🧩</div>
+            <h3>Satisfying 8×8 Flow</h3>
+            <p>Drag and place blocks onto a clean 8×8 board. Clear full rows or columns to open space and keep your run going.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔥</div>
+            <h3>Combo Streaks</h3>
+            <p>Chain clears back-to-back to stack <strong>COMBO x2, x3</strong>, and massive bonus points with crisp visual bursts.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>Smart Power Moves</h3>
+            <p>Board getting tight? Save your run with <strong>Undo</strong>, <strong>Reroll</strong>, or the game-changing <strong>3×3</strong> clear.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Unlockable Themes</h3>
+            <p>Switch between the warm Classic Emerald board and cozy seasonal editions like the snowy <strong>Winter Theme</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Theme Preview -->
+    <section id="themes" class="section">
+      <div class="container theme-showcase">
+        <div class="theme-copy">
+          <span class="section-tag">Visual Themes</span>
+          <h2>Play in the mood you love</h2>
+          <p>
+            Start with the iconic dark-emerald wooden board or celebrate the season with snowy pines,
+            warm lights, and vibrant holiday blocks.
+          </p>
+          <div class="theme-switch" role="tablist" aria-label="Choose theme preview">
+            <button class="switch-btn is-active" data-theme="winter" role="tab" aria-selected="true">
+              ❄️ Winter Holiday
+            </button>
+            <button class="switch-btn" data-theme="classic" role="tab" aria-selected="false">
+              🌿 Classic Emerald
+            </button>
+          </div>
+          <p id="theme-caption" class="theme-caption">
+            <strong>Winter Holiday:</strong> Snowy pine branches, soft twinkling lights, and bright festive blocks.
+          </p>
+        </div>
+
+        <div class="theme-preview">
+          <div class="phone phone-solo">
+            <img id="theme-img" src="./assets/winter-gameplay.jpg" alt="Block Nest Winter Holiday gameplay board" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community / Studio -->
+    <section class="section">
+      <div class="container studio-card">
+        <div class="studio-media">
+          <img src="./assets/veex-team.jpg" alt="Veex Studio ambassadors Alex, Kai, Mia, and Sophie" loading="lazy" />
+        </div>
+        <div class="studio-copy">
+          <span class="section-tag">By Veex Studio</span>
+          <h2>Join our player challenge</h2>
+          <p>
+            Watch our latest Shorts and TikTok challenges—from crazy <strong>COMBO x3</strong> streaks
+            to the dreaded <strong>Board Locked at 129</strong>. Think you can beat <strong>2,609</strong>?
+          </p>
+          <div class="social-row">
+            <a href="https://www.youtube.com/channel/UCwrbn10mGuXVxTkbt02MHhA" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-social">
+              YouTube Shorts
+            </a>
+            <a href="https://www.tiktok.com/@veexstudio" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-social">
+              TikTok @veexstudio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2>Quick answers</h2>
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Is Block Nest free to play?</summary>
+          <p>Yes! Block Nest: 8×8 Puzzle is completely free to download and play on Google Play.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do combos and power moves work?</summary>
+          <p>Clear full rows or columns on consecutive turns to trigger COMBO x2, x3, and higher multipliers. Use Undo, Reroll, or the 3×3 power move whenever the grid gets tight.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What themes are included?</summary>
+          <p>Play on the classic dark-emerald board or unlock seasonal styles including the snowy Winter Holiday theme.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to beat <span class="gold-text">2,609</span>?</h2>
+          <p>Download Block Nest free on Android and start your streak today.</p>
+          <a
+            href="https://play.google.com/store/apps/details?id=studio.veex.blocknest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-lg btn-primary"
+          >
+            Download Block Nest on Google Play
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/veex-logo.jpg" alt="Veex Studio" width="28" height="28" />
+        <span>© 2026 Veex Studio. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="policy/">Privacy Policy</a>
+        <a href="terms/">Terms of Use</a>
+        <a href="contacts/">Contacts</a>
+        <a href="support/">Support</a>
+        <a href="mailto:support@veex.studio">support@veex.studio</a>
+      </div>
+    </div>
   </footer>
-</main>
+
+  <script>
+    const themes = {
+      winter: {
+        src: "./assets/winter-gameplay.jpg",
+        alt: "Block Nest Winter Holiday gameplay board",
+        caption: "<strong>Winter Holiday:</strong> Snowy pine branches, soft twinkling lights, and bright festive blocks."
+      },
+      classic: {
+        src: "./assets/classic-gameplay.jpg",
+        alt: "Block Nest Classic Emerald gameplay showing a COMBO x3 streak",
+        caption: "<strong>Classic Emerald:</strong> Cozy dark-green board, warm golden frames, and crisp combo bursts."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".switch-btn");
+    const themeImg = document.getElementById("theme-img");
+    const themeCaption = document.getElementById("theme-caption");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.theme;
+        const data = themes[key];
+        if (!data) return;
+
+        buttons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+
+        themeImg.style.opacity = "0";
+        setTimeout(() => {
+          themeImg.src = data.src;
+          themeImg.alt = data.alt;
+          themeCaption.innerHTML = data.caption;
+          themeImg.style.opacity = "1";
+        }, 160);
+      });
+    });
+  </script>
 </body>
 </html>
