@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Block Nest: головоломка с блоками 8×8 без интернета</title>
+  <meta
+    name="description"
+    content="Играйте в Block Nest — бесплатную головоломку с блоками 8×8 для iPhone и Android. Без интернета, таймера и спешки: собирайте линии, комбо и красивые темы."
+  />
+  <meta name="keywords" content="Block Nest, блоки, головоломка 8x8, игра без интернета, спокойная головоломка, iPhone, Android" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="utdNDOeu969ZASuvmQ4_ng8YVkj-sH3wxkRNB_gC1i4" />
+  <meta name="theme-color" content="#0d1714" />
+
+  <link rel="canonical" href="https://uid8254.github.io/blocknest/ru/" />
+  <link rel="alternate" hreflang="en" href="https://uid8254.github.io/blocknest/" />
+  <link rel="alternate" hreflang="ru" href="https://uid8254.github.io/blocknest/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://uid8254.github.io/blocknest/" />
+  <meta name="apple-itunes-app" content="app-id=6850211759" />
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://uid8254.github.io/blocknest/ru/" />
+  <meta property="og:site_name" content="Veex Studio" />
+  <meta property="og:title" content="Block Nest: головоломка 8×8 для iPhone и Android" />
+  <meta property="og:description" content="Играйте в Block Nest — бесплатную головоломку с блоками 8×8 для iPhone и Android. Без интернета, таймера и спешки: собирайте линии, комбо и красивые темы." />
+  <meta property="og:image" content="https://uid8254.github.io/blocknest/assets/winter-home.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Block Nest: головоломка 8×8 | Veex Studio" />
+  <meta name="twitter:description" content="Спокойная головоломка с блоками 8×8 и красивыми темами. Бесплатно на iPhone и Android." />
+  <meta name="twitter:image" content="https://uid8254.github.io/blocknest/assets/winter-home.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="../assets/veex-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <!-- Structured Data for Google Rich Results -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": "Block Nest: 8×8 Puzzle",
+      "operatingSystem": "Android, iOS 15.0+",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Puzzle",
+      "description": "Спокойная головоломка с блоками 8×8, комбо, усилителями и красивыми сменными темами.",
+      "installUrl": ["https://apps.apple.com/kz/app/block-nest-8-8-puzzle/id6850211759", "https://play.google.com/store/apps/details?id=studio.veex.blocknest"],
+      "downloadUrl": ["https://apps.apple.com/kz/app/block-nest-8-8-puzzle/id6850211759", "https://play.google.com/store/apps/details?id=studio.veex.blocknest"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Veex Studio"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Block Nest бесплатная?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, Block Nest можно бесплатно скачать в App Store и Google Play. В игре есть необязательные покупки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как работают комбо и усилители?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Очищайте строки или столбцы подряд, чтобы получать комбо ×2, ×3 и выше. Если поле заполняется, используйте отмену, замену фигур или очистку 3×3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли играть без интернета?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, основная головоломка доступна офлайн. Для некоторых сетевых функций, рекламы и покупок требуется интернет."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие темы есть в игре?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В игре есть классическое оформление и дополнительные темы, в том числе сезонная зимняя сказка."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-orb bg-orb--emerald" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--gold" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Veex Studio home">
+        <img src="../assets/veex-logo.jpg" alt="Veex Studio logo" class="brand-logo" width="36" height="36" />
+        <span class="brand-text">Veex Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Главная навигация">
+        <a href="#features">Особенности</a>
+        <a href="#themes">Темы</a>
+        <a href="#faq">FAQ</a>
+        <a href="../" class="lang-link" lang="en" hreflang="en">EN</a>
+        <a href="#download" class="btn btn-sm btn-primary">Скачать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            ГОЛОВОЛОМКА БЕЗ ИНТЕРНЕТА
+          </div>
+          <h1>Размещай блоки.<br />Очищай линии.<br /><span class="gradient-text">Бей рекорды.</span></h1>
+          <p class="hero-subtitle">
+            <strong>Block Nest: 8×8 Puzzle</strong> — спокойная головоломка с блоками для iPhone и Android. Собирайте комбо, используйте усилители и открывайте атмосферные темы. Без таймера и спешки.
+          </p>
+
+          <div id="download" class="cta-row">
+            <div class="store-badges" aria-label="Скачать Block Nest">
+            <a class="store-badge" href="https://apps.apple.com/kz/app/block-nest-8-8-puzzle/id6850211759" target="_blank" rel="noopener noreferrer">
+              <img class="badge-apple" src="../assets/app-store.svg" alt="Скачать в App Store" width="120" height="40" />
+            </a>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=studio.veex.blocknest" target="_blank" rel="noopener noreferrer">
+              <img class="badge-google" src="../assets/google-play.png" alt="Скачать в Google Play" width="157" height="61" />
+            </a>
+          </div>
+            <a href="https://youtube.com/shorts/FX2BRLzQ67Y" target="_blank" rel="noopener noreferrer" class="watch-link">Смотреть геймплей →</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Особенности игры">
+            <div class="stat">
+              <span class="stat-value">8×8</span>
+              <span class="stat-label">Классическое поле</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">x3+</span>
+              <span class="stat-label">Серии комбо</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">Бесплатно</span>
+              <span class="stat-label">iPhone &amp; Android</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="phone phone-back">
+              <img src="../assets/classic-gameplay.jpg" alt="Block Nest классическое поле с комбо ×3" loading="eager" />
+            </div>
+            <div class="phone phone-front">
+              <img src="../assets/winter-home.jpg" alt="Block Nest зимняя тема с заснеженными елями" loading="eager" />
+            </div>
+            <div class="float-badge float-badge--top">❄️ Зимняя тема</div>
+            <div class="float-badge float-badge--bottom">🔥 Побей 2 609!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Особенности -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Почему Block Nest</span>
+          <h2>Просто начать. Сложно оторваться.</h2>
+          <p>Для коротких перерывов и долгих партий на рекорд. Каждый ход сопровождается приятной анимацией и звуком.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">🧩</div>
+            <h3>Головоломка 8×8</h3>
+            <p>Перетаскивайте фигуры на поле 8×8. Собирайте полные строки и столбцы, освобождая место для новых фигур.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔥</div>
+            <h3>Серии комбо</h3>
+            <p>Очищайте линии подряд, собирая <strong>COMBO x2, x3</strong> и дополнительные очки.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>Усилители</h3>
+            <p>Мало места? Используйте <strong>отмену</strong>, <strong>замену фигур</strong> или очистку участка <strong>3×3</strong>.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Уникальные темы</h3>
+            <p>Меняйте оформление поля и наслаждайтесь сезонными темами, например снежной <strong>зимней сказкой</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Theme Preview -->
+    <section id="themes" class="section">
+      <div class="container theme-showcase">
+        <div class="theme-copy">
+          <span class="section-tag">Визуальные темы</span>
+          <h2>Играйте под своё настроение</h2>
+          <p>
+            Выберите уютное классическое поле или праздничную зимнюю тему со снегом, ёлками и тёплыми огнями.
+          </p>
+          <div class="theme-switch" role="tablist" aria-label="Выбрать оформление">
+            <button class="switch-btn is-active" data-theme="winter" role="tab" aria-selected="true">
+              ❄️ Зимняя сказка
+            </button>
+            <button class="switch-btn" data-theme="classic" role="tab" aria-selected="false">
+              🌿 Классика
+            </button>
+          </div>
+          <p id="theme-caption" class="theme-caption">
+            <strong>Зимняя сказка:</strong> снежные еловые ветви, мягкие огни и праздничные блоки.
+          </p>
+        </div>
+
+        <div class="theme-preview">
+          <div class="phone phone-solo">
+            <img id="theme-img" src="../assets/winter-gameplay.jpg" alt="Block Nest зимнее игровое поле" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community / Studio -->
+    <section class="section">
+      <div class="container studio-card">
+        <div class="studio-media">
+          <img src="../assets/veex-team.jpg" alt="Veex Studio ambassadors Alex, Kai, Mia, and Sophie" loading="lazy" />
+        </div>
+        <div class="studio-copy">
+          <span class="section-tag">От Veex Studio</span>
+          <h2>Испытайте себя</h2>
+          <p>
+            Смотрите игровые испытания и серии <strong>COMBO x3</strong>. Сможете побить <strong>2 609</strong>?
+          </p>
+          <div class="social-row">
+            <a href="https://www.youtube.com/channel/UCwrbn10mGuXVxTkbt02MHhA" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-social">
+              YouTube Shorts
+            </a>
+            <a href="https://www.tiktok.com/@veexstudio" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-social">
+              TikTok @veexstudio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Block Nest бесплатная?</summary>
+          <p>Да, Block Nest можно бесплатно скачать в App Store и Google Play. В игре есть необязательные покупки.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как работают комбо и усилители?</summary>
+          <p>Очищайте строки или столбцы подряд, чтобы получать комбо ×2, ×3 и выше. Если поле заполняется, используйте отмену, замену фигур или очистку 3×3.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли играть без интернета?</summary>
+          <p>Да, основная головоломка доступна офлайн. Для некоторых сетевых функций, рекламы и покупок требуется интернет.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Какие темы есть в игре?</summary>
+          <p>В игре есть классическое оформление и дополнительные темы, в том числе сезонная зимняя сказка.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Готовы побить <span class="gold-text">2 609</span>?</h2>
+          <p>Скачайте Block Nest бесплатно на iPhone или Android и начните свой путь к рекорду.</p>
+          <div class="store-badges" aria-label="Скачать Block Nest">
+            <a class="store-badge" href="https://apps.apple.com/kz/app/block-nest-8-8-puzzle/id6850211759" target="_blank" rel="noopener noreferrer">
+              <img class="badge-apple" src="../assets/app-store.svg" alt="Скачать в App Store" width="120" height="40" />
+            </a>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=studio.veex.blocknest" target="_blank" rel="noopener noreferrer">
+              <img class="badge-google" src="../assets/google-play.png" alt="Скачать в Google Play" width="157" height="61" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/veex-logo.jpg" alt="Veex Studio" width="28" height="28" />
+        <span>© 2026 Veex Studio. Все права защищены.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../policy/">Конфиденциальность</a>
+        <a href="../terms/">Условия</a>
+        <a href="../contacts/">Контакты</a>
+        <a href="../support/">Поддержка</a>
+        <a href="mailto:support@veex.studio">support@veex.studio</a>
+      </div>
+    </div>
+    <p class="trademark-credit container">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+  </footer>
+
+  <script>
+    const themes = {
+      winter: {
+        src: "../assets/winter-gameplay.jpg",
+        alt: "Block Nest зимнее игровое поле",
+        caption: "<strong>Зимняя сказка:</strong> снежные еловые ветви, мягкие огни и праздничные блоки."
+      },
+      classic: {
+        src: "../assets/classic-gameplay.jpg",
+        alt: "Block Nest классическое поле с комбо ×3",
+        caption: "<strong>Классика:</strong> уютное тёмное поле, золотистые рамки и выразительные комбо."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".switch-btn");
+    const themeImg = document.getElementById("theme-img");
+    const themeCaption = document.getElementById("theme-caption");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.theme;
+        const data = themes[key];
+        if (!data) return;
+
+        buttons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+
+        themeImg.style.opacity = "0";
+        setTimeout(() => {
+          themeImg.src = data.src;
+          themeImg.alt = data.alt;
+          themeCaption.innerHTML = data.caption;
+          themeImg.style.opacity = "1";
+        }, 160);
+      });
+    });
+  </script>
+</body>
+</html>
