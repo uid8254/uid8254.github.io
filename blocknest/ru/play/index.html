@@ -21,27 +21,11 @@
     *,*::before,*::after{box-sizing:border-box}
     html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#16100c;touch-action:none;overscroll-behavior:none}
     .game-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;touch-action:none;background:#16100c}
-    .store-links{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:14px;background:rgba(16,12,10,.62);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-    .store-links a{display:flex;align-items:center;line-height:0;opacity:.92;transition:opacity .15s,transform .15s}
-    .store-links a:hover{opacity:1;transform:translateY(-1px)}
-    .store-links img.apple{width:108px;height:36px;display:block}
-    .store-links img.google{width:134px;height:52px;margin:-8px -6px;object-fit:contain;display:block}
-    @media (max-width:699px){
-      body{display:flex;flex-direction:column}
-      .game-frame{position:relative;inset:auto;flex:1 1 auto;width:100%;height:auto;min-height:0}
-      .store-links{position:relative;right:auto;bottom:auto;flex:0 0 auto;justify-content:center;gap:14px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));border-radius:0;border:0;border-top:1px solid rgba(255,255,255,.1);background:#120d0a}
-      .store-links img.apple{width:96px;height:32px}
-      .store-links img.google{width:118px;height:46px;margin:-7px -4px}
-    }
   </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MBTWT17KBK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-MBTWT17KBK");</script>
 </head>
 <body>
-  <iframe class="game-frame" title="Block Nest" src="../../flutter/?lang=ru" allow="autoplay; fullscreen" allowfullscreen></iframe>
-  <nav class="store-links" aria-label="Скачать Block Nest">
-    <a href="https://apps.apple.com/kz/app/block-nest-8-8-puzzle/id6850211759" target="_blank" rel="noopener"><img class="apple" src="../../assets/app-store.svg" alt="App Store"></a>
-    <a href="https://play.google.com/store/apps/details?id=studio.veex.blocknest&amp;referrer=utm_source%3Dblocknest_site%26utm_medium%3Dorganic%26utm_campaign%3Dweb_demo" target="_blank" rel="noopener"><img class="google" src="../../assets/google-play.png" alt="Google Play"></a>
-  </nav>
+  <iframe class="game-frame" title="Block Nest" src="../../flutter/?lang=ru&amp;v=stores-1" allow="autoplay; fullscreen" allowfullscreen></iframe>
 </body>
 </html>
