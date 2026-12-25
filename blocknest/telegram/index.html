@@ -13,15 +13,6 @@
     :root{color-scheme:dark;--bg:#16100c;--panel:#211710;--gold:#e8b86d}
     html,body{width:100%;height:100%;margin:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
     body{font:15px system-ui,-apple-system,sans-serif;color:#fff4e3;display:flex;flex-direction:column;height:100dvh}
-    body.tg-fullscreen{
-      height:var(--tg-viewport-stable-height,100dvh);
-      padding-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
-      padding-left:calc(max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px)) + var(--tg-content-safe-area-inset-left,0px));
-      padding-right:calc(max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px)) + var(--tg-content-safe-area-inset-right,0px));
-    }
-    body.tg-fullscreen footer{
-      padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px));
-    }
     .challenge{flex:0 0 auto;text-align:center;padding:7px 12px;background:var(--panel);color:var(--gold);font-size:13px;border-bottom:1px solid #493724}
     .challenge[hidden]{display:none}
     .game-shell{position:relative;flex:1 1 auto;min-height:0}
@@ -48,7 +39,7 @@
     #share:focus-visible{outline:2px solid white;outline-offset:3px}
   </style>
   <script defer src="loading.js"></script>
-  <script defer src="miniapp.js?v=fullscreen-1"></script>
+  <script defer src="miniapp.js?v=sheet-2"></script>
 </head>
 <body class="loading-game">
   <div id="challenge" class="challenge" hidden></div>
