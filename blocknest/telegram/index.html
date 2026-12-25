@@ -6,7 +6,8 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#16100c">
   <title>Block Nest · Telegram</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     *,*::before,*::after{box-sizing:border-box}
     :root{color-scheme:dark;--bg:#16100c;--panel:#211710;--gold:#e8b86d}
@@ -14,17 +15,47 @@
     body{font:15px system-ui,-apple-system,sans-serif;color:#fff4e3;display:flex;flex-direction:column;height:100dvh}
     .challenge{flex:0 0 auto;text-align:center;padding:7px 12px;background:var(--panel);color:var(--gold);font-size:13px;border-bottom:1px solid #493724}
     .challenge[hidden]{display:none}
-    iframe{flex:1 1 auto;min-height:0;width:100%;border:0;display:block;background:var(--bg);touch-action:none}
+    .game-shell{position:relative;flex:1 1 auto;min-height:0}
+    iframe{height:100%;width:100%;border:0;display:block;background:var(--bg);touch-action:none}
+    .loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 24%,#392b20 0,#16100c 64%);z-index:2}
+    .loading[hidden]{display:none}
+    .loading-mark{display:grid;grid-template-columns:repeat(2,26px);gap:6px;justify-content:center;margin:0 auto 18px}
+    .loading-mark i{height:26px;border-radius:7px;background:#e8b86d;box-shadow:inset 0 -3px 0 #0002}
+    .loading-mark i:first-child{grid-column:2}
+    .loading-mark i:nth-child(2){background:#bd704d}
+    .loading-mark i:nth-child(3){background:#6b9e98}
+    .loading h1{font-size:clamp(30px,7vw,44px);margin:0 0 10px}
+    .loading p{color:#d2bfa6;margin:0;line-height:1.5}
+    .loading-bar{width:136px;height:4px;background:#493724;border-radius:5px;overflow:hidden;margin:26px auto 13px}
+    .loading-bar span{display:block;width:38%;height:100%;background:var(--gold);border-radius:5px;animation:loading 1.25s ease-in-out infinite}
+    @keyframes loading{0%{transform:translateX(-100%)}100%{transform:translateX(365%)}}
+    @media(prefers-reduced-motion:reduce){.loading-bar span{animation:none;transform:translateX(82%)}}
+    #loading-retry{margin-top:14px;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:#26170b;padding:10px 18px;font:600 14px system-ui;cursor:pointer}
+    #loading-retry[hidden]{display:none}
+    body.loading-game footer{visibility:hidden}
     footer{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid #493724}
     #best{flex:1 1 auto;min-width:0;color:#efdbc0;font-size:13px;line-height:1.3}
     #share{display:block;flex:0 0 auto;border:1px solid #e8b86d;border-radius:10px;background:var(--gold);color:#26170b;font:600 14px system-ui;padding:11px 15px;text-align:center;cursor:pointer}
     #share:focus-visible{outline:2px solid white;outline-offset:3px}
   </style>
+  <script defer src="loading.js"></script>
   <script defer src="miniapp.js"></script>
 </head>
-<body>
+<body class="loading-game">
   <div id="challenge" class="challenge" hidden></div>
-  <iframe id="game" title="Block Nest" src="../flutter/?lang=en" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <main class="game-shell" aria-busy="true" id="game-shell">
+    <iframe id="game" title="Block Nest" src="../flutter/telegram.html?lang=en" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div>
+        <div class="loading-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h1>Block Nest</h1>
+        <p id="loading-status">Loading your game…</p>
+        <div class="loading-bar" aria-hidden="true"><span></span></div>
+        <p>Fit the blocks. Clear the lines.</p>
+        <button id="loading-retry" type="button" hidden>Retry</button>
+      </div>
+    </div>
+  </main>
   <footer>
     <div id="best">Your best score: —</div>
     <button id="share" type="button">Invite a friend</button>
