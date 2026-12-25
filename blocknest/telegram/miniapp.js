@@ -20,16 +20,28 @@
     if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)) {
       return FALLBACK + (score ? "?challenge=r_" + score : "");
     }
-    return "https://t.me/" + username + "?startapp=" + (score ? "r_" + score : "invite");
+    return "https://t.me/" + username + "?startapp=" + (score ? "r_" + score : "invite") + "&mode=fullscreen";
   }
   function shareUrl(username, score) {
     score = validScore(score);
     const text = score ? "My Block Nest best is " + score + ". Can you beat it?" : "Try Block Nest with me! How high can you score?";
     return "https://t.me/share/url?url=" + encodeURIComponent(challengeLink(username, score)) + "&text=" + encodeURIComponent(text);
   }
+  function configureFullscreen(app, d) {
+    // Request once per launch; never fight the user's choice to exit fullscreen.
+    if (!app || typeof app.isVersionAtLeast !== "function" || !app.isVersionAtLeast("8.0") || typeof app.requestFullscreen !== "function") return false;
+    const sync = () => d.body.classList.toggle("tg-fullscreen", Boolean(app.isFullscreen));
+    if (typeof app.onEvent === "function") {
+      app.onEvent("fullscreenChanged", sync);
+      app.onEvent("fullscreenFailed", () => { sync(); if (!app.isFullscreen && typeof app.expand === "function") app.expand(); });
+    }
+    sync();
+    if (!app.isFullscreen) { try { app.requestFullscreen(); } catch (_) { sync(); return false; } }
+    return true;
+  }
   function init(w, d) {
     const app = w.Telegram && w.Telegram.WebApp;
-    const isTelegram = Boolean(app && app.initData);
+    const isTelegram = Boolean(app && (app.initData || (typeof app.platform === "string" && app.platform !== "unknown" && app.platform !== "")));
     const badge = d.getElementById("challenge"), best = d.getElementById("best"), share = d.getElementById("share");
     const start = isTelegram && app.initDataUnsafe ? app.initDataUnsafe.start_param : new URLSearchParams(w.location.search).get("challenge");
     const target = challengeScore(start);
@@ -43,7 +55,8 @@
       share.textContent = score ? "Share record" : "Invite a friend";
     }
     if (isTelegram) {
-      try { app.ready(); app.expand(); } catch (_) {}
+      try { app.ready(); } catch (_) {}
+      try { if (!configureFullscreen(app, d)) app.expand(); } catch (_) {}
       try { if (app.isVersionAtLeast("7.7") && typeof app.disableVerticalSwipes === "function") app.disableVerticalSwipes(); } catch (_) {}
       try { if (app.isVersionAtLeast("6.1")) { app.setHeaderColor("#16100c"); app.setBackgroundColor("#16100c"); } } catch (_) {}
     }
@@ -59,6 +72,6 @@
       w.open(url, "_blank", "noopener,noreferrer");
     });
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = {validScore,bestScore,challengeScore,challengeLink,shareUrl,init};
+  if (typeof module !== "undefined" && module.exports) module.exports = {validScore,bestScore,challengeScore,challengeLink,shareUrl,configureFullscreen,init};
   else if (root.document) init(root, root.document);
 }(typeof window !== "undefined" ? window : globalThis));
