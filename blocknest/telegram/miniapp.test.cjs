@@ -27,4 +27,5 @@ test("Telegram shell initializes and opens share UI only after click",()=>{
   assert.equal(elements.best.textContent,"Your best: 2,325");assert.equal(elements.challenge.hidden,false);
   assert.equal(elements.share.textContent,"Share record");
   elements.share.click();assert.match(calls[3],/^https:\/\/t.me\/share\/url\?/);
+  assert.equal(new URL(calls[3]).searchParams.get("url"), "https://t.me/BlockNestGameBot?startapp=r_2325");
 });
