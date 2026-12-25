@@ -1,8 +1,8 @@
 /* Telegram wrapper for the published, ad-free Block Nest Flutter Web demo. */
 (function (root) {
   "use strict";
-  // Set to the confirmed BotFather username after the bot has been registered.
-  const BOT_USERNAME = "";
+  // BotFather username confirmed by the game owner.
+  const BOT_USERNAME = "BlockNestGameBot";
   const FALLBACK = "https://uid8254.github.io/blocknest/telegram/";
   const SCORE_KEY = "flutter.best_score";
   function validScore(value) {
