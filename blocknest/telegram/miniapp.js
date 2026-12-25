@@ -33,7 +33,7 @@
     const sync = () => d.body.classList.toggle("tg-fullscreen", Boolean(app.isFullscreen));
     if (typeof app.onEvent === "function") {
       app.onEvent("fullscreenChanged", sync);
-      app.onEvent("fullscreenFailed", () => { sync(); if (!app.isFullscreen && typeof app.expand === "function") app.expand(); });
+      app.onEvent("fullscreenFailed", (event) => { sync(); if (!app.isFullscreen && event && event.error === "UNSUPPORTED" && typeof app.expand === "function") app.expand(); });
     }
     sync();
     if (!app.isFullscreen) { try { app.requestFullscreen(); } catch (_) { sync(); return false; } }
@@ -41,7 +41,7 @@
   }
   function init(w, d) {
     const app = w.Telegram && w.Telegram.WebApp;
-    const isTelegram = Boolean(app && (app.initData || (typeof app.platform === "string" && app.platform !== "unknown" && app.platform !== "")));
+    const isTelegram = Boolean(app && (app.initData || /(?:^|[&#?])tgWebApp(?:Data|Platform|Version)=/.test(w.location.hash + w.location.search) || (typeof app.platform === "string" && app.platform !== "unknown" && app.platform !== "")));
     const badge = d.getElementById("challenge"), best = d.getElementById("best"), share = d.getElementById("share");
     const start = isTelegram && app.initDataUnsafe ? app.initDataUnsafe.start_param : new URLSearchParams(w.location.search).get("challenge");
     const target = challengeScore(start);

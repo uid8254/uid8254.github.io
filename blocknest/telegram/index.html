@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex">
+  <meta name="blocknest-build" content="7e526db7">
   <meta name="theme-color" content="#16100c">
   <title>Block Nest · Telegram</title>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="https://telegram.org/js/telegram-web-app.js?v=20261225"></script>
   <style>
     *,*::before,*::after{box-sizing:border-box}
     :root{color-scheme:dark;--bg:#16100c;--panel:#211710;--gold:#e8b86d}
@@ -42,13 +43,13 @@
     #share{display:block;flex:0 0 auto;border:1px solid #e8b86d;border-radius:10px;background:var(--gold);color:#26170b;font:600 14px system-ui;padding:11px 15px;text-align:center;cursor:pointer}
     #share:focus-visible{outline:2px solid white;outline-offset:3px}
   </style>
-  <script defer src="loading.js"></script>
-  <script defer src="miniapp.js?v=fullscreen-2"></script>
+  <script defer src="/blocknest/telegram/loading.js"></script>
+  <script defer src="/blocknest/telegram/miniapp-7e526db7.js"></script>
 </head>
 <body class="loading-game">
   <div id="challenge" class="challenge" hidden></div>
   <main class="game-shell" aria-busy="true" id="game-shell">
-    <iframe id="game" title="Block Nest" src="../flutter/telegram.html?lang=en&amp;v=stores-1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <iframe id="game" title="Block Nest" src="/blocknest/flutter/telegram-7e526db7.html?lang=en" allow="autoplay; fullscreen" allowfullscreen></iframe>
     <div class="loading" id="loading" role="status" aria-live="polite">
       <div>
         <div class="loading-mark" aria-hidden="true"><i></i><i></i><i></i></div>
